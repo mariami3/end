@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Курсы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Курсы</h2>
+        <a th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''PROFESSOR'')')}"
+           class="btn btn-success" th:href="@{/courses/new}">Добавить курс</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-primary">
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Преподаватель</th>
+                <th>Факультет</th>
+                <th th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''PROFESSOR'')')}">Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="course : ${courses}">
+                <td th:text="${course.id}"></td>
+                <td th:text="${course.name}"></td>
+                <td th:text="${course.description}"></td>
+                <td th:text="${course.professor?.name}"></td>
+                <td th:text="${course.department?.name}"></td>
+                <td th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''PROFESSOR'')')}">
+                    <a th:href="@{'/courses/edit/' + ${course.id}}" class="btn btn-warning btn-sm">Редактировать</a>
+                    <a th:href="@{'/courses/delete/' + ${course.id}}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Удалить курс?');">Удалить</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Экзамены</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Экзамены</h2>
+        <a class="btn btn-success" th:href="@{/exams/new}"
+           th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''PROFESSOR'')')}">Добавить экзамен</a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-primary">
+        <tr>
+            <th>ID</th>
+            <th>Курс</th>
+            <th>Аудитория</th>
+            <th>Дата и время</th>
+            <th th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''PROFESSOR'')')}">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="exam : ${exams}">
+            <td th:text="${exam.id}"></td>
+            <td th:text="${exam.course.name}"></td>
+            <td th:text="${exam.classroom.name}"></td>
+            <td th:text="${#temporals.format(exam.examDate, 'dd.MM.yyyy HH:mm')}"></td>
+            <td th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''PROFESSOR'')')}">
+                <a th:href="@{'/exams/edit/' + ${exam.id}}" class="btn btn-warning btn-sm">Редактировать</a>
+                <a th:href="@{'/exams/delete/' + ${exam.id}}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Удалить экзамен?');">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
